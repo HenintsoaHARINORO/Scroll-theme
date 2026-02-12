@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Filigree Scroll</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Tangerine:700|Cinzel:400,700');
+
+    :root {
+      --scroll-width: 580px;
+      --paper-height: 700px;
+      --paper-base: #d2b48c;
+      --wood-dark: #1a0f05;
+      --wood-light: #4a2e19;
+      --gold-accent: #c5a059;
+      --transition-speed: 1.5s;
+    }
+
+    body {
+      background-color: #050505;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* --- SCROLL CONTAINER --- */
+    .c-scroll {
+      position: relative;
+      width: var(--scroll-width);
+      height: var(--paper-height);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- THE PAPER --- */
+    .c-scroll__paper {
+      width: calc(var(--scroll-width) - 60px);
+      position: absolute;
+      z-index: 1;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: height var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+      
+      background: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, transparent 80%),
+        radial-gradient(circle at 20% 30%, rgba(101, 67, 33, 0.15) 0%, transparent 40%),
+        var(--paper-base);
+      
+      /* Ragged Edges */
+      clip-path: polygon(
+        0% 2%, 5% 0%, 10% 3%, 15% 1%, 20% 4%, 25% 1%, 30% 3%, 35% 0%, 40% 2%, 45% 1%, 50% 3%, 55% 1%, 60% 4%, 65% 1%, 70% 3%, 75% 0%, 80% 2%, 85% 1%, 90% 4%, 95% 1%, 100% 2%,
+        100% 98%, 95% 100%, 90% 97%, 85% 99%, 80% 96%, 75% 100%, 70% 97%, 65% 99%, 60% 96%, 55% 100%, 50% 97%, 45% 99%, 40% 96%, 35% 100%, 30% 97%, 25% 99%, 20% 96%, 15% 100%, 10% 97%, 5% 99%, 0% 98%
+      );
+      
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+    }
+
+    .c-scroll__paper::before, .c-scroll__paper::after {
+      content: "❧";
+      position: absolute;
+      font-size: 80px;
+      color: rgba(62, 39, 35, 0.4);
+      pointer-events: none;
+    }
+    .c-scroll__paper::before { top: 20px; left: 20px; transform: rotate(-45deg); }
+    .c-scroll__paper::after { bottom: 20px; right: 20px; transform: rotate(135deg); }
+
+    /* --- CONTENT --- */
+    .c-scroll__content {
+      padding: 60px 60px;
+      text-align: center;
+      color: #3e2723;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .c-scroll__text {
+      font-family: 'Tangerine', cursive;
+      font-size: 42px;
+      line-height: 1.5;
+      font-weight: bold;
+    }
+
+    /* --- HOLDERS (The Wooden Rollers) --- */
+    .c-scroll__holder {
+      position: absolute;
+      width: 100%;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .c-scroll__holder--top { top: 50%; transform: translateY(-50%); }
+    .c-scroll__holder--bottom { bottom: 50%; transform: translateY(50%); }
+
+    .c-scroll__roll {
+      width: var(--scroll-width);
+      height: 60px;
+      /* Wood Texture Gradient */
+      background: 
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 10px),
+        linear-gradient(to bottom, #1a0f05 0%, #3d2b1f 50%, #1a0f05 100%);
+      border-radius: 5px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* --- MEDIEVAL KNOBS (Enhanced) --- */
+    .c-scroll__knob {
+      width: 30px;
+      height: 90px;
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      transform: translateY(-50%);
+      
+      /* Complex gradient to simulate turned wood and gold rings */
+      background: 
+        /* Gold Ring Bottom */
+        linear-gradient(to right, #8a6e2f, #ffd700 50%, #8a6e2f) 0 85% / 100% 6px no-repeat,
+        /* Gold Ring Top */
+        linear-gradient(to right, #8a6e2f, #ffd700 50%, #8a6e2f) 0 15% / 100% 6px no-repeat,
+        /* Wood Grain Body */
+        linear-gradient(to right, #0f0803, #4a2e19 40%, #6d4c41 50%, #4a2e19 60%, #0f0803);
+        
+      box-shadow: 5px 10px 15px rgba(0,0,0,0.6);
+      
+      /* Sculpted Shape */
+      border-radius: 4px;
+    }
+
+    /* The rounded decorative tip of the knob */
+    .c-scroll__knob::after {
+      content: '';
+      position: absolute;
+      width: 120%;
+      left: -10%;
+      height: 25px;
+      background: radial-gradient(circle at 30% 30%, #5d4037, #1a0f05);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .c-scroll__holder--top .c-scroll__knob::after { top: -15px; } /* Top of top scroll */
+    .c-scroll__holder--bottom .c-scroll__knob::after { bottom: -15px; } /* Bottom of bottom scroll */
+
+    .c-scroll__knob--left { left: -15px; }
+    .c-scroll__knob--right { right: -15px; }
+
+    /* --- SEAL & RIBBON WRAPPER --- */
+    .c-seal-wrapper {
+      position: absolute;
+      z-index: 100;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      transition: transform 1s ease-in, opacity 0.5s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* --- THE RIBBON BOW (New) --- */
+    .c-ribbon {
+      position: absolute;
+      z-index: -1;
+      width: 200px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* The horizontal string wrapping the scroll */
+    .c-ribbon__line {
+      position: absolute;
+      width: var(--scroll-width);
+      height: 6px;
+      background: linear-gradient(to bottom, #8e0000, #500000);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      z-index: -2;
+    }
+
+     
+ 
+
+     
+    
+    /* --- THE WAX SEAL (Improved) --- */
+    .c-seal {
+      width: 80px;
+      height: 75px;
+      background: radial-gradient(circle at 30% 30%, #8b0000, #4a0000);
+      border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%; /* Irregular shape */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset -5px -5px 10px rgba(0,0,0,0.5);
+      position: relative;
+      
+    }
+
+    
+
+    .c-seal__emblem {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      color: rgba(0,0,0,0.3);
+      border: 2px solid rgba(0,0,0,0.2);
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 50px;
+      text-shadow: 1px 1px 1px rgba(255,255,255,0.1);    }
+
+    /* --- OPEN STATE LOGIC --- */
+    .c-scroll.open .c-scroll__paper {
+      height: var(--paper-height);
+      opacity: 1;
+    }
+
+    /* Move Top Roller Up */
+    .c-scroll.open .c-scroll__holder--top {
+      transform: translateY(calc(-50% - (var(--paper-height) / 2) + 15px));
+    }
+
+    /* Move Bottom Roller Down */
+    .c-scroll.open .c-scroll__holder--bottom {
+      transform: translateY(calc(50% + (var(--paper-height) / 2) - 15px));
+    }
+
+    /* Throw the Seal Away */
+    .c-scroll.open .c-seal-wrapper {
+      opacity: 0;
+      transform: translate(150px, 100px) rotate(45deg) scale(0.8);
+      pointer-events: none;
+    }
+
+    /* Hide the horizontal string when opening */
+    .c-scroll.open .c-ribbon__line {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .instruction {
+      position: absolute;
+      top: 10%;
+      color: #d2b48c;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      animation: pulse 2s infinite;
+      z-index: 200;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  </style>
+</head>
+<body>
+
+  <div class="instruction">Tap the Seal to Unfold</div>
+
+  <div class="c-scroll" id="scrollContainer">
+    
+    <div class="c-seal-wrapper" id="sealBtn">
+      <div class="c-ribbon">
+        <div class="c-ribbon__line"></div> <div class="c-ribbon__loop-left"></div>
+        <div class="c-ribbon__loop-right"></div>
+        <div class="c-ribbon__tail c-ribbon__tail--left"></div>
+        <div class="c-ribbon__tail c-ribbon__tail--right"></div>
+      </div>
+      <div class="c-seal">
+        <div class="c-seal__emblem">♥</div>
+      </div>
+    </div>
+
+    <div class="c-scroll__holder c-scroll__holder--top">
+      <div class="c-scroll__knob c-scroll__knob--left"></div>
+      <div class="c-scroll__roll"></div>
+      <div class="c-scroll__knob c-scroll__knob--right"></div>
+    </div>
+
+    <div class="c-scroll__paper">
+      <div class="c-scroll__content">
+        <div class="c-scroll__text">
+          <p>In the quiet moments when the world fades away, it is your face that fills my thoughts and your name that my heart whispers.</p>
+          <p>Time and distance mean nothing when two souls are bound by a love as true as ours. With every sunrise, my affection grows deeper, like roots seeking eternal ground.</p>
+          <p>You are the melody in my silence, the warmth in my winter, and the light that guides me through every shadow.</p>
+          <p style="margin-top: 40px; font-size: 36px;">— Forever Yours</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-scroll__holder c-scroll__holder--bottom">
+      <div class="c-scroll__knob c-scroll__knob--left"></div>
+      <div class="c-scroll__roll"></div>
+      <div class="c-scroll__knob c-scroll__knob--right"></div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('sealBtn').addEventListener('click', function() {
+      document.getElementById('scrollContainer').classList.add('open');
+      document.querySelector('.instruction').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
